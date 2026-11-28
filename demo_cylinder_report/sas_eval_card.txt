@@ -1,0 +1,28 @@
+================================================================================
+                            SAS RELIABILITY CARD                                
+================================================================================
+RECOMMENDATION:  >>> GO -- CLAIM SUPPORTED <<<
+--------------------------------------------------------------------------------
+Model: cylinder (Points: 220, DoF: 218)
+Target Quantities: radius, length
+
+1. FIT ADEQUACY & CONVERGENCE:
+   - Optimizer: successful termination (Iterations: 53)
+   - Reduced Chi2: 1.114 (Threshold: <= 2.50) -> PASS
+   - Residual Mean: -0.1118, Std: 1.0471
+   - Runs Test p-value: 0.5265 (Autocorrelation check) -> PASS
+   - Durbin-Watson: 1.863 (~2.0 expected for white noise)
+
+2. IDENTIFIABILITY & PARAMETER STATUS:
+   - Identifiable Quantities: radius, length
+   - Weakly Constrained:      None
+
+3. AMBIGUITY & STABILITY:
+   - Multi-start Stability: STABLE
+   - Competing Models: DISTINCT
+     * Unique model identified decisively by AIC.
+
+5. RATIONALE & NEXT STEPS:
+   Actionable Recommendations:
+     [>] Primary model is validated, residuals are random and normal, and all target quantities are uniquely identified.
+================================================================================

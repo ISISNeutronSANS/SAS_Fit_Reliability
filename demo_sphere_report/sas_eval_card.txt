@@ -1,0 +1,26 @@
+================================================================================
+                            SAS RELIABILITY CARD                                
+================================================================================
+RECOMMENDATION:  >>> GO -- CLAIM SUPPORTED <<<
+--------------------------------------------------------------------------------
+Model: sphere (Points: 160, DoF: 159)
+Target Quantities: radius
+
+1. FIT ADEQUACY & CONVERGENCE:
+   - Optimizer: successful termination (Iterations: 22)
+   - Reduced Chi2: 1.109 (Threshold: <= 2.50) -> PASS
+   - Residual Mean: -0.0302, Std: 1.0526
+   - Runs Test p-value: 0.8724 (Autocorrelation check) -> PASS
+   - Durbin-Watson: 2.086 (~2.0 expected for white noise)
+
+2. IDENTIFIABILITY & PARAMETER STATUS:
+   - Identifiable Quantities: radius
+   - Weakly Constrained:      None
+
+3. AMBIGUITY & STABILITY:
+   - Multi-start Stability: STABLE
+
+5. RATIONALE & NEXT STEPS:
+   Actionable Recommendations:
+     [>] Primary model is validated, residuals are random and normal, and all target quantities are uniquely identified.
+================================================================================

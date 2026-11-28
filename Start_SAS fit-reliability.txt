@@ -1,0 +1,67 @@
+Proposed workflow: SAS fit-reliability and experiment go/no-go decision
+Treat this as a decision-support layer around Simulate_SANS, check if it is not a feature it already provides.
+Do not change the code in./Simulate_SANS.  Simulate_SANS can compute intensity plus parameter sensitivity and uncertainty estimates. The workflow below adds checks for model adequacy, ambiguity, and whether a proposed experiment is likely to resolve that ambiguity.
+
+use the environment conda activate simulate_SANS and use as much as possible the already existing functionality in sasdata, sasmodels, bumps.
+
+1. Define the scientific question:
+The quantities researchers want to report—e.g. mean radius, radius distribution width, core-shell thickness, cylinder aspect ratio, or volume fraction.
+The model and assumptions: particle shape, contrast, background form, structure factor, and which parameters are fixed or free.
+The relevant alternatives that could explain the same data.
+The measurement uncertainty and the criterion for an acceptable fit.
+This matters because “the fit is good” and “the quantity of interest is identifiable” are different claims.
+
+2. Establish and validate the forward model
+Build the model over the proposed q-range and parameter grids using any existing SASModel.
+
+3. Fit the data and check fit adequacy using the measured intensity mean and uncertainty. Save the optimizer result and convergence history where useful.
+
+The report should include:
+
+Observed and fitted intensity
+Standardized residuals versus q 
+The objective value, optimizer status, and convergence behavior.
+Sensitivity and uncertainty outputs.
+
+4. Identify what the current data measure
+q-resolved explanation of which parts of the curve constrain a parameter by evaluating how predicted intensity changes under controlled perturbations.
+
+Choose scientifically interpretable perturbations: for example, shift the mean radius, or vary a SLD parameter.
+Forward-calculate the perturbed intensities.
+Divide the predicted change at each q by the corresponding measurement uncertainty.
+Plot those standardized changes across q, alongside residuals and uncertainty.
+
+Use the standard-deviation outputs as local indicators near the fitted solution, not as complete uncertainty intervals. A local approximation can miss distant, disconnected solutions and can be unreliable near active constraints.
+
+5. Test for ambiguity, not just local uncertainty
+Run controlled alternatives:
+
+Multi-start fits: initialize with substantially different distributions and retain converged solutions with comparable objective values.
+Profile fits: fix a quantity of interest across a grid and re-optimize the remaining variables. Plot the resulting fit objective and predictions.
+Model comparisons: compare between a selection of plausible physical models using the same data, uncertainty treatment, and fit diagnostics.
+For every acceptable solution, compare both the curve. If very different parameter distributions yield indistinguishable curves within measurement uncertainty, report that as structural ambiguity rather than selecting one distribution as uniquely determined.
+The report should show:
+
+Where candidate solutions predict different intensities.
+Whether those differences exceed expected measurement uncertainty.
+Which ambiguity or quantity the candidate design is expected to resolve.
+Whether that conclusion survives plausible systematic-error assumptions.
+
+
+A practical comparison is:
+
+Where do the candidate solutions predict meaningfully different intensities?
+Are those differences larger than the expected uncertainty and systematic errors?
+Does the new measurement separate the specific parameter trade-off of interest?
+Does it improve identifiability of the reported scientific quantities, not merely reduce the total fit residual?
+
+7. Make the go/no-go decision explicit
+
+Go—claim supported: the model passes validation, residuals are acceptable, and the target quantities remain stable across plausible starts, models, and assumptions.
+Conditional—limited claim: the fit is adequate, but only some quantities are identifiable. Report those and label the others as weakly constrained or coupled.
+No-go for the intended claim: materially different acceptable solutions imply different scientific conclusions, or model/assumption changes alter the target quantities beyond the project’s tolerance.
+Redesign experiment: candidate measurements are predicted to distinguish the alternatives and are expected to do so above realistic noise and systematic uncertainty.
+
+Each analysis should produce a compact “reliability card” with the model and assumptions, fitted curve and standardized residuals, fit/convergence diagnostics, identifiable and weakly constrained quantities, and a go/no-go recommendation. For each proposed experiment, show which ambiguity it is expected to resolve and the predicted signal separation relative to uncertainty.
+
+Document the project and produce test for the code and functionality.

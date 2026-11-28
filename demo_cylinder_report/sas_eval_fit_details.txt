@@ -1,0 +1,39 @@
+=== Fit Result: cylinder ===
+Status: SUCCESS (successful termination, iterations: 53)
+Total Chi2: 242.861, Reduced Chi2: 1.114 (DoF: 218)
+Residual Mean: -0.1118, Std: 1.0471, Max |res|: 3.122
+Residual Runs test p-value: 0.5265, Durbin-Watson: 1.863
+Parameters:
+  - scale: 1 [FIXED]
+  - background: 0.0003 [FIXED]
+  - sld: 4 [FIXED]
+  - sld_solvent: 1 [FIXED]
+  * radius: 40 +/- 1.1614e-06 (init: 38)
+  * length: 220 +/- 1.642e-05 (init: 210)
+
+=== Q-Resolved Sensitivity Analysis: cylinder ===
+Threshold for identifiability: max |Delta I / sigma| >= 2.0
+Identifiable parameters (2): radius, length
+Weakly constrained parameters (0): None
+Details per parameter:
+  * radius (+5.0%): max |Delta I / sigma| = 450920.60 at q = 0.0030 A^-1, integrated |Delta I / sigma| dq = 27774.90, peak q-range = [0.0030, 0.0264]
+  * length (+5.0%): max |Delta I / sigma| = 214833.65 at q = 0.0030 A^-1, integrated |Delta I / sigma| dq = 6120.00, peak q-range = [0.0030, 0.0134]
+
+=== Multi-Start Ambiguity Analysis: cylinder ===
+Total starts: 3, Acceptable solutions (Delta Chi2 <= 4.0): 2
+Best Chi2: 242.861 (Reduced: 1.114)
+Structural Ambiguity Detected: NO
+Max between-solution curve discrepancy: 0.00 sigma
+Parameter Spreads across acceptable solutions:
+  * radius: range [40, 40], rel_spread = 0.0%, mean = 40
+  * length: range [220, 220], rel_spread = 0.0%, mean = 220
+
+=== Model Comparison Summary ===
+Best Model: cylinder
+Model Ambiguity: NO (Unique model identified decisively by AIC.)
+Model Diagnostics Table:
+  Model | k | Chi2 | RedChi2 | AIC | Delta_AIC | Rel_Likelihood | Runs_p
+  ---------------------------------------------------------------------------
+  cylinder   | 2  | 242.86   | 1.114   | 246.9   | 0.00      | 1              | 0.5265
+  sphere     | 1  | 63775827829595.10 | 291213825705.914 | 63775827829597.1 | 63775827829350.24 | 0              | 0.0000
+

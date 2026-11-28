@@ -1,0 +1,27 @@
+=== Fit Result: sphere ===
+Status: SUCCESS (successful termination, iterations: 22)
+Total Chi2: 176.298, Reduced Chi2: 1.109 (DoF: 159)
+Residual Mean: -0.0302, Std: 1.0526, Max |res|: 3.223
+Residual Runs test p-value: 0.8724, Durbin-Watson: 2.086
+Parameters:
+  - scale: 1 [FIXED]
+  - background: 0.0002 [FIXED]
+  - sld: 3 [FIXED]
+  - sld_solvent: 1 [FIXED]
+  * radius: 60 +/- 9.6595e-07 (init: 55)
+
+=== Q-Resolved Sensitivity Analysis: sphere ===
+Threshold for identifiability: max |Delta I / sigma| >= 2.0
+Identifiable parameters (1): radius
+Weakly constrained parameters (0): None
+Details per parameter:
+  * radius (+5.0%): max |Delta I / sigma| = 3252911.00 at q = 0.0750 A^-1, integrated |Delta I / sigma| dq = 39681.43, peak q-range = [0.0750, 0.0750]
+
+=== Multi-Start Ambiguity Analysis: sphere ===
+Total starts: 3, Acceptable solutions (Delta Chi2 <= 4.0): 2
+Best Chi2: 176.298 (Reduced: 1.109)
+Structural Ambiguity Detected: NO
+Max between-solution curve discrepancy: 0.00 sigma
+Parameter Spreads across acceptable solutions:
+  * radius: range [60, 60], rel_spread = 0.0%, mean = 60
+

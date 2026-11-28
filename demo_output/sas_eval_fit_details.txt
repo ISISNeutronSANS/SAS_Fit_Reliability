@@ -1,0 +1,31 @@
+=== Fit Result: sphere ===
+Status: SUCCESS (successful termination, iterations: 91)
+Total Chi2: 244.705, Reduced Chi2: 1.559 (DoF: 157)
+Residual Mean: -0.3614, Std: 1.1864, Max |res|: 4.034
+Residual Runs test p-value: 0.8452, Durbin-Watson: 1.709
+Parameters:
+  * scale: 1.0909 +/- 0.00021268 (init: 1)
+  - background: 0.0002 [FIXED]
+  * sld: 2.9149 +/- 0.00018678 (init: 3)
+  - sld_solvent: 1 [FIXED]
+  * radius: 60 +/- 2.1836e-06 (init: 55)
+
+=== Q-Resolved Sensitivity Analysis: sphere ===
+Threshold for identifiability: max |Delta I / sigma| >= 2.0
+Identifiable parameters (3): scale, sld, radius
+Weakly constrained parameters (0): None
+Details per parameter:
+  * scale (+5.0%): max |Delta I / sigma| = 116126.79 at q = 0.0091 A^-1, integrated |Delta I / sigma| dq = 6130.99, peak q-range = [0.0020, 0.0467]
+  * sld (+5.0%): max |Delta I / sigma| = 366996.74 at q = 0.0091 A^-1, integrated |Delta I / sigma| dq = 19375.82, peak q-range = [0.0020, 0.0467]
+  * radius (+5.0%): max |Delta I / sigma| = 3252924.59 at q = 0.0750 A^-1, integrated |Delta I / sigma| dq = 39681.52, peak q-range = [0.0750, 0.0750]
+
+=== Multi-Start Ambiguity Analysis: sphere ===
+Total starts: 3, Acceptable solutions (Delta Chi2 <= 4.0): 1
+Best Chi2: 177.869 (Reduced: 1.133)
+Structural Ambiguity Detected: NO
+Max between-solution curve discrepancy: 0.00 sigma
+Parameter Spreads across acceptable solutions:
+  * scale: range [1.091, 1.091], rel_spread = 0.0%, mean = 1.091
+  * sld: range [2.915, 2.915], rel_spread = 0.0%, mean = 2.915
+  * radius: range [60, 60], rel_spread = 0.0%, mean = 60
+
